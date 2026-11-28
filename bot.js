@@ -250,11 +250,12 @@ function json(res, code, obj) {
     res.end(JSON.stringify(obj));
 }
 
+/* 🔥 LÍMITES AJUSTADOS: admin aumentado a 1200 por minuto para evitar auto-bloqueo del panel 🔥 */
 function checkRateLimit(ip, tipo = 'publico') {
     const limites = {
         publico: { max: 100, ventana: 60 * 1000 },
         login:   { max: 5,  ventana: 15 * 60 * 1000 },
-        admin:   { max: 300, ventana: 60 * 1000 }
+        admin:   { max: 1200, ventana: 60 * 1000 }
     };
     const { max, ventana } = limites[tipo] || limites.publico;
     const ahora = Date.now();
